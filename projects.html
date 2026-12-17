@@ -2,107 +2,104 @@
 <html lang="en">
 
 <head>
-
-  <!-- Basic Page Needs
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
-  <title>Sarbajit Saha - Projects</title>
-  <meta name="description" content="Personal website of Sarbajit Saha">
+  <title>Projects — Sarbajit Saha</title>
+  <meta name="description" content="Selected projects and publication by Sarbajit Saha.">
   <meta name="author" content="Sarbajit Saha">
-
-  <!-- Mobile Specific Metas
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Icons
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
-  <!-- CSS
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/index.css">
-
-  <!-- Favicon
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="icon" type="image/png" href="images/favicon.png">
-
 </head>
 
 <body>
+  <div class="site">
+    <header class="site-header">
+      <a class="site-title" href="index.html">Sarbajit Saha</a>
+      <nav class="site-nav">
+        <a href="index.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="pagedex/">PageDex</a>
+      </nav>
+    </header>
 
-  <!-- Primary Page Layout
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+    <main>
+      <h1>Projects &amp; Publication</h1>
 
-  <div class="mobile-nav">
-    <a><i class="fa fa-bars fa-2x"></i></a>
-  </div>
+      <h2>Selected Projects</h2>
 
-  <div class="side-nav">
-    <h1 class="title"><a href="https://sarbajitsaha.github.io">Sarbajit Saha</a></h1>
-    <nav>
-      <ul>
-        <li><a href="https://sarbajitsaha.github.io/">About</a></li>
-        <li><a href="https://sarbajitsaha.github.io/experience.html">Experience</a></li>
-        <li><a href="https://sarbajitsaha.github.io/projects.html">Projects</a></li>
+      <div class="entry">
+        <div class="entry-head">
+          <h3><a href="pagedex/">PageDex</a></h3>
+          <span class="entry-meta"><a href="pagedex/">Home</a> &middot; <a href="pagedex/privacy.html">Privacy Policy</a></span>
+        </div>
+        <p>
+          Offline-first Android journal that photographs handwritten notebook pages and makes them searchable alongside
+          the original page image. Supports sketches, voice notes, encrypted backups, and plain Markdown export.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Sentence-Pair Scoring with Knowledge Distillation</h3>
+          <span class="entry-meta">OMSCS &middot; CS 7643 (Deep Learning)</span>
+        </div>
+        <p>
+          Designed and evaluated cross-encoder and bi-encoder architectures for sentence-pair scoring on the MAVE
+          dataset. Fine-tuned with knowledge distillation from a teacher LLM and compared accuracy against throughput.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3><a href="https://github.com/sarbajitsaha/Cluster-Comparison-Algorithms">Community Detection Algorithm Benchmark</a></h3>
+          <span class="entry-meta">Network Science &middot; DBLP &middot; C++</span>
+        </div>
+        <p>
+          Benchmarked Infomap, Walktrap, Louvain, Markov Clustering, and OSLOM using Rand index, F-measure, V-measure,
+          VI, and NVI.
+        </p>
+      </div>
+
+      <h2>Publication</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Measuring Similarity among Legal Court Case Documents</h3>
+          <span class="entry-meta">ACM COMPUTE 2017 &middot; <a href="https://doi.org/10.1145/3140107.3140119">DOI</a></span>
+        </div>
+        <p>
+          Evaluated textual and citation similarity methods (Word2Vec, Doc2Vec, TF-IDF, LDA) on Indian Supreme Court
+          decisions.
+        </p>
+      </div>
+
+      <h2>Earlier Work</h2>
+      <ul class="compact-list">
+        <li>
+          <a href="https://play.google.com/store/apps/details?id=com.saha.pierra">Pierra</a> &mdash; Android neural
+          style transfer app built with TensorFlow Mobile and OpenCV (10k+ downloads).
+        </li>
+        <li>
+          <a href="https://github.com/sarbajitsaha/Batch-Uninstaller">Batch Uninstaller</a> &mdash; Open-source Android
+          utility to uninstall multiple apps at once.
+        </li>
+        <li>
+          <a href="https://github.com/sarbajitsaha/Chip-8-Emulator">Chip-8 Emulator</a> &mdash; Chip-8 virtual machine
+          written in C++ with Catch tests.
+        </li>
       </ul>
-    </nav>
-    <div class="nav-icons">
-      <!--<a title="Resume" href="https://sarbajitsaha.github.io/resume/resume-sarbajit-saha.pdf"><i
-          class="fa fa-file-text fa-2x"></i></a>-->
-      <a title="GitHub" href="https://github.com/sarbajitsaha"><i class="fa fa-github fa-2x"></i></a>
-      <a title="LinkedIn" href="https://www.linkedin.com/in/sarbajit-saha-0423b5ab"><i
-          class="fa fa-linkedin fa-2x"></i></a>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>More on <a href="https://github.com/sarbajitsaha">GitHub</a></span>
+      <span>
+        <a href="index.html">About</a> &middot;
+        <a href="experience.html">Experience</a> &middot;
+        <a href="pagedex/">PageDex</a>
+      </span>
+    </footer>
   </div>
-
-  <div class="main-container">
-    <div class="main wrapper clearfix">
-      <article>
-        <header>Projects</header>
-        <section>
-          These are a few projects that I have worked on during my college days. Please note most of these haven't been
-          updated in a long time. You can visit my <a href="https://github.com/sarbajitsaha">Github profile</a> and <a
-            href="https://play.google.com/store/apps/developer?id=Sinomeo">Play Store profile</a> for a detailed
-          list of all projects.
-
-          <ul>
-            <li><a href="https://play.google.com/store/apps/details?id=com.saha.pierra"><b>Pierra</b></a> - An Android
-              app which applies the styles of famous painters such as Picasso, Pierre, da Vinci onto your images,
-              turning them into unique pieces of art, built using Tensorflow Mobile and OpenCV Library</li>
-            </br>
-            <li><a href="https://play.google.com/store/apps/details?id=com.saha.batchuninstaller"><b>Batch
-                  Uninstaller</b></a> - An Android
-              app to uninstall multiple apps at once(works on non-rooted devices too). It's an open source app,
-              available on F-droid as well.</li>
-            </br>
-            <li><a href="https://github.com/sarbajitsaha/Cluster-Comparison-Algorithms"><b>Cluster Comparison
-                  Algorithms</b></a> - A collection of 5 different cluster comparison algorithms based on the paper - <a
-                href="https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/viewFile/6103/6402">Efficient Clustering of
-                Short Messages into General Domains</a>(implemented
-              in C++)</li>
-            </br>
-            <li><a href="https://github.com/sarbajitsaha/Chip-8-Emulator"><b>Chip8 Emulator</b></a> - A Chip 8 emulator
-              written in C++.</br> CHIP-8 is an interpreted programming language, developed by Joseph Weisbecker.
-              CHIP-8 programs are run on a CHIP-8 virtual machine. </br>Catch testing framework was used for
-              implementing tests</li>
-            </br>
-          </ul>
-
-        </section>
-      </article>
-    </div>
-    <!-- #main -->
-  </div>
-  <!-- #main-container -->
-
-  <!-- JS
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="js/index.js"></script>
-
-  <!-- End Document
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 </body>
 
 </html>
