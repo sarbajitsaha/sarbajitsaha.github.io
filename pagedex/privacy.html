@@ -100,7 +100,12 @@
     }
 
     li {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    li ul {
+      margin-top: 8px;
+      margin-bottom: 4px;
     }
 
     code {
@@ -140,149 +145,146 @@
       <p class="updated">Last updated: 17 December 2026</p>
 
       <p>
-        PageDex is an Android journal that stores your journal on your device. No account is required, and PageDex has
-        no developer-operated journal server, advertising, or sale of personal data. Optional online features and
-        third-party SDK processing are described below.
+        PageDex is an offline-first Android journal that stores your data on your device. No account is required, and
+        PageDex has no developer-operated server, advertising, crash-reporting SDK, or sale of personal data. Optional
+        online features and bundled ML Kit diagnostics are described below.
       </p>
 
-      <h2>Information stored and used</h2>
+      <h2>Information stored on your device</h2>
+      <p>PageDex stores only what you create or import:</p>
+      <ul>
+        <li>Journal entries and revision (editing) history</li>
+        <li>Attachments: photos, scanned pages, sketches, voice notes, videos, and attached files</li>
+        <li>Local transcriptions (handwriting/text readings and voice transcripts)</li>
+        <li>Journals (including optional PIN-locked journals), tags, moods, custom fields, templates, reminders, generated reviews, and app preferences</li>
+        <li>Recent and saved searches, plus local search indexes (full-text and optional semantic search embeddings)</li>
+        <li>Optional approximate location and weather attached to entries (both off by default)</li>
+      </ul>
       <p>
-        PageDex stores what you create or import: entries and editing history; photos, scans, drawings, audio, videos
-        and files; transcriptions; journals, tags, moods, custom fields, templates, reminders and follow-ups. It also
-        stores dates, attachment metadata, preferences, recent and saved searches, and locally generated search indexes
-        and insights. Optional location and weather are saved with entries. Imported data may include additional
-        context, such as previously recorded step counts; PageDex does not currently read health data.
-      </p>
-      <p>
-        This information supports writing, organizing, searching, reminders and reviewing your journal. Local text
-        recognition, downloaded handwriting and speech models, semantic search and local AI process content on your
-        device.
+        Bundled text recognition and optional downloaded models (Gemma 4 E2B for handwriting reading, polishing, and
+        reviews; Whisper Base for speech transcription; BGE Small for semantic search) all run locally on your device.
       </p>
 
       <h2>When information leaves your device</h2>
+      <p>Everything below is optional and off by default, except bundled ML Kit diagnostics:</p>
       <ul>
         <li>
-          <strong>Online photo reading, transcript tidying, and entry polishing (your own key or ChatGPT plan):</strong>
-          PageDex has no AI account or key of its own. If you add an API key for Google Gemini, Anthropic Claude or
-          OpenAI, or sign in with ChatGPT, photos can be read by that company. Nothing is submitted before you agree.
-          Once enabled, new photos are automatically queued for reading; enabling it also queues existing photos
-          without a reading. Uploads can occur when connectivity returns. The company receives a resized JPEG, cropped
-          if you marked a page, and a fixed transcription instruction. If you set up more than one key, a photo that
-          one service fails to read is sent to the next, in the order you chose; a ChatGPT plan is used on its own.
-          Anything visible in the image is included. Other journal text and metadata are not automatically submitted.
-          Responses are saved locally. Keys and sign-in tokens are stored encrypted on your phone and are sent only to
-          the company they belong to. Disable this feature in Settings to stop future jobs; this does not withdraw
-          information already sent or necessarily stop a request in progress. What each company keeps, and whether
-          people there may review it, depends on its terms and your account: for example, Google may use images sent
-          with an unpaid Gemini API key to improve its products and have them reviewed by people.
-          <strong>Tidying a voice note's transcript</strong> and <strong>polishing an entry</strong> are separate and
-          never automatic: only when you tap one and choose the online option is that transcript's text (no audio) or
-          that entry's text sent with a fixed editing instruction; the result is shown to you before it replaces
-          anything. Read the terms of the services you add:
-          <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>,
-          <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a>,
-          <a href="https://openai.com/policies/">OpenAI</a>.
+          <strong>Online AI (your own API key or ChatGPT sign-in):</strong> PageDex has no developer AI account or key.
+          If you add your own API key for Google Gemini, Anthropic Claude, or OpenAI, or sign in with ChatGPT:
+          <ul>
+            <li>
+              <em>Photo reading (opt-in):</em> Only after you enable online reading are unread photos and scans queued
+              and sent as resized JPEGs (cropped if you marked a page) with a fixed transcription instruction. Queued
+              uploads may run when connectivity returns. If you configure multiple API keys, a failed read can fall
+              through to the next service in your chosen order; ChatGPT sign-in is used on its own.
+            </li>
+            <li>
+              <em>Voice transcript tidying and entry polishing (manual only):</em> Never automatic. Only when you tap
+              the action and choose the online option is that voice transcript (text only, never audio) or entry text
+              sent with a fixed editing instruction. Results are shown for review before replacing anything.
+            </li>
+            <li>
+              API keys and sign-in tokens are stored encrypted on your device with Android Keystore and sent only to
+              their respective provider. Retention and review policies depend on your account with each provider (for
+              example, Google may review or use data sent under unpaid Gemini API keys). See provider terms:
+              <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>,
+              <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a>,
+              <a href="https://openai.com/policies/">OpenAI</a>.
+            </li>
+          </ul>
         </li>
         <li>
-          <strong>Location and weather:</strong> Both settings are off initially. Location uses Android's approximate
-          foreground location, without continuous or background tracking. Android's place-name service may send
-          coordinates to its provider to resolve a town or locality. Weather sends coordinates rounded to two decimal
-          places (roughly one kilometre) to Open-Meteo, without journal content.
-          <a href="https://open-meteo.com/en/terms">Open-Meteo privacy information</a>.
-        </li>
-        <li>
-          <strong>Google Drive backups (optional):</strong> If you choose Google Drive for manual or automatic backups,
-          you sign in through Google Play services and grant PageDex the <code>drive.file</code> scope only. PageDex
-          can access only the <code>PageDex Backups</code> folder and backup archives it creates in your Google Drive
-          &mdash; never your other Drive files. Google Play services holds the OAuth tokens; PageDex reads your Google
-          account email address from the Drive API to display which account is connected and stores it encrypted on
-          your device. Unless you choose a backup with no password (below), only the encrypted archive is uploaded
-          &mdash; never readable journal content or your passphrase &mdash; along with its file name, which contains
-          the date and time. Disconnecting in Settings revokes PageDex's Drive access; archives already in your Google
-          Drive remain until you delete them. PageDex's use and transfer of information received from Google APIs
-          adheres to the
+          <strong>Google Drive backups (optional):</strong> If you connect Google Drive for manual or scheduled backups,
+          you sign in through Google Play services and grant only the <code>drive.file</code> scope. PageDex can access
+          solely the <code>PageDex Backups</code> folder and backup archives it creates &mdash; never your other Drive
+          files. Google Play services manages OAuth tokens; PageDex reads your Google account email from the Drive API
+          to display the connected account and stores it encrypted on your device. By default, only AES-256-GCM
+          encrypted archives (and timestamped filenames) are uploaded &mdash; never readable journal content or your
+          passphrase. Disconnecting in Settings revokes Drive access; existing backups remain in Drive until you delete
+          them. PageDex's use and transfer of information received from Google APIs adheres to the
           <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
           including the Limited Use requirements.
-          <a href="https://policies.google.com/privacy">Google privacy policy</a>.
+          <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
         </li>
         <li>
-          <strong>Dropbox backups (optional):</strong> If you choose Dropbox for manual or automatic backups, you sign
-          in on Dropbox's own page and PageDex can reach only its own folder there (Apps/PageDex). Unless you choose a
-          backup with no password (below), only the encrypted archive is uploaded &mdash; never readable journal
-          content or your passphrase &mdash; along with its file name, which contains the date and time. Dropbox's
-          sign-in tokens are stored encrypted on your phone and sent only to Dropbox. Disconnecting in Settings revokes
-          them; archives already in your Dropbox stay there until you delete them.
-          <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.
+          <strong>Dropbox backups (optional, where enabled):</strong> If you connect Dropbox, you sign in on Dropbox's
+          site and grant access only to PageDex's <code>Apps/PageDex</code> folder. Only encrypted archives (unless you
+          explicitly choose an unencrypted backup) and timestamped filenames are uploaded. Tokens are stored encrypted
+          on your device and revoked when you disconnect.
+          <a href="https://www.dropbox.com/privacy">Dropbox Privacy Policy</a>.
         </li>
         <li>
-          <strong>Backups with no password (optional, off unless you choose them):</strong> You can choose a backup
-          with no password, as one file or automatically, because a forgotten password or key makes an encrypted backup
-          impossible to open. PageDex explains this and asks first, naming Google Drive or Dropbox if that is where it
-          would go. Such a backup is an ordinary zip of your journal: anyone who gets it can read it, including through
-          your cloud account or a shared link, and so can the cloud provider. Locked journals are left out unless you
-          choose to include them.
+          <strong>Unencrypted backups (optional, off by default):</strong> You can explicitly choose a no-password
+          backup (a standard <code>.zip</code> file) locally or to cloud storage after a warning. Anyone with access to
+          that file or cloud account can read it; locked journals are excluded unless you choose to include them.
         </li>
         <li>
-          <strong>Model downloads:</strong> Models are downloaded from Hugging Face and its delivery providers when
-          requested. Downloads do not upload journal content. Downloaded models can be removed.
-          <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a>.
+          <strong>Location and weather (optional, both off by default):</strong> Location uses Android's approximate
+          foreground location (<code>ACCESS_COARSE_LOCATION</code>) with no background tracking; Android's system
+          geocoder may send coordinates to resolve a place name. Weather sends coordinates rounded to two decimal places
+          (~1 km) to Open-Meteo with no journal content.
+          <a href="https://open-meteo.com/en/terms">Open-Meteo terms</a>.
         </li>
         <li>
-          <strong>Text recognition diagnostics:</strong> Google's bundled ML Kit processes images and recognized text
-          locally, but collects device and app information, installation identifiers, performance, configuration,
-          input/output sizes and SDK events/errors for diagnostics and usage analytics. This is separate from Gemini
-          consent. PageDex adds no separate analytics or crash-reporting service.
-          <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit disclosures</a> and
-          <a href="https://developers.google.com/ml-kit/terms">privacy terms</a>.
+          <strong>Model downloads (optional, user-initiated):</strong> Downloading optional on-device models fetches
+          files over HTTPS from Hugging Face and its CDN. No journal content is uploaded.
+          <a href="https://huggingface.co/privacy">Hugging Face Privacy Policy</a>.
+        </li>
+        <li>
+          <strong>Text recognition diagnostics (Google ML Kit):</strong> Google's bundled ML Kit runs OCR on your device
+          without uploading images or recognized text, but collects device/app information, installation identifiers,
+          performance/configuration metrics, input/output sizes, and SDK errors for diagnostics and usage analytics.
+          PageDex includes no other analytics or crash-reporting service.
+          <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> &middot;
+          <a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a>.
         </li>
       </ul>
       <p>
-        Network providers receive your IP address and connection/request metadata. Their policies govern their
-        processing and retention, which may occur outside your country.
+        Whenever a network request is made, network providers and the destination service receive your IP address and
+        standard connection metadata under their own policies.
       </p>
 
-      <h2>Permissions, sharing and backups</h2>
+      <h2>Permissions, backups, and sharing</h2>
+      <ul>
+        <li>
+          <strong>Permissions:</strong> Camera (scanning and photos), microphone (voice notes), approximate location
+          (optional entry places), and notifications (reminders, quick capture, and background reading/download
+          progress). All can be revoked in Android Settings. Files and photos are accessed only through Android's
+          pickers or shares, without broad storage access.
+        </li>
+        <li>
+          <strong>Locks and biometrics:</strong> Android handles biometric and device-credential unlock; PageDex never
+          receives biometric templates. Journal PIN verifiers are hashed locally. App lock, locked journals, and
+          optional screenshot protection restrict casual access on the device, but do not separately encrypt the local
+          database.
+        </li>
+        <li>
+          <strong>Backups and exports:</strong> Default backups use AES-256-GCM encryption with your passphrase or a
+          generated random recovery key (which you can optionally save to your password manager on Android 14+).
+          Scheduled backups keep that passphrase or key sealed with Android Keystore and retain the newest 7 days of
+          daily archives in Google Drive, Dropbox, or a chosen folder (a single chosen file is overwritten). Readable
+          Markdown exports, shared copies, and open-with actions hand selected content to the app or storage provider
+          you choose. Android Auto Backup and device-to-device transfer are disabled.
+        </li>
+      </ul>
+
+      <h2>Retention and deletion</h2>
       <p>
-        Camera access supports scanning; microphone access records voice notes; approximate location adds places;
-        notifications support reminders, quick capture and transcription progress. You can revoke permissions in Android
-        Settings. Files and media are accessed through your selections or shares, without broad storage access. Android
-        handles biometric/device-credential authentication; PageDex does not receive biometric templates. Journal PIN
-        verifiers are stored locally.
-      </p>
-      <p>
-        Sharing, opening attachments and exporting give the selected content to your chosen app or storage provider.
-        Readable exports and backups with no password are unencrypted; if you have locked journals, PageDex asks
-        whether to include them. Encrypted backups, the default, use AES-256-GCM with a passphrase; if you leave the
-        passphrase blank, the app generates a random key, which you can copy, save as a file or save to your password
-        manager (Android 14 and later), and the app never sends it anywhere itself. Scheduled backups store that
-        passphrase or key protected by Android Keystore and write to your chosen Google Drive, Dropbox, folder, or
-        file. Google Drive, Dropbox, or a folder keeps the newest seven days of daily archives; a single file is
-        replaced each day. Android automatic backup and device transfer are disabled in the app configuration.
+        Your data stays on your device until you delete it, clear app storage, or uninstall PageDex. Deleted entries stay
+        in Trash for 30 days (purged on the next app launch after 30 days) and can be permanently deleted sooner.
+        Deleting local data does not remove external exports, cloud backups, or information already sent to third-party
+        services; manage those directly with each service.
       </p>
 
-      <h2>Retention, deletion and security</h2>
+      <h2>Contact</h2>
       <p>
-        Local data remains until you remove it or clear the app's storage/uninstall. Deleted entries stay in Trash for
-        recovery; entries older than 30 days are purged when the app next starts. You can permanently delete them
-        sooner. Media still referenced by another entry remains. Editing history can preserve earlier text. Recent
-        searches can be cleared and saved searches removed.
+        Questions or privacy requests: <a href="mailto:sarbajitsaha26@gmail.com">sarbajitsaha26@gmail.com</a>. The
+        in-app Feedback buttons open your email app with an editable draft containing app version, Android version, and
+        device model. Because PageDex stores your journal only on your device, the developer cannot access or delete
+        your entries.
       </p>
       <p>
-        Deleting local data does not delete external exports, backups, shared copies or providers' records; manage those
-        separately. App-private storage and Android device protections protect local files. App/journal locks restrict
-        access but do not separately encrypt the journal database. Optional screenshot protection is available.
-        Notifications and widgets may display prompts or activity information according to your settings.
-      </p>
-
-      <h2>Contact and changes</h2>
-      <p>
-        Contact the PageDex developer at <a href="mailto:sarbajitsaha26@gmail.com">sarbajitsaha26@gmail.com</a> for
-        privacy questions or requests about information you sent to the developer. Feedback opens your email app with
-        editable app version, Android version and device details; sending it shares your email address and whatever you
-        include. The developer cannot access or delete a journal stored only on your device.
-      </p>
-      <p>
-        This policy may change as PageDex changes; the date above identifies the latest revision.
+        This policy may be updated as PageDex changes; the date above reflects the latest revision.
       </p>
     </main>
 
